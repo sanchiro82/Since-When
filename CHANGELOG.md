@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.0.1 — 16 de diciembre de 2026
+
+- El texto de ayuda del campo de nombre ya no se corta: ahora dice «Nombre (por ejemplo, cepillo)».
+
 ## 1.0 — 16 de diciembre de 2026
 
 Primera versión pública.

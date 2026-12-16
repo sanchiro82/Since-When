@@ -6,8 +6,8 @@
 #   BUILD_TOOLS         carpeta de build-tools, por defecto $ANDROID_SDK/android-15
 #   ANDROID_JAR         android.jar, por defecto $ANDROID_SDK/android-35/android.jar
 #   JAVA_HOME           un JDK 17
-#   VERSION_CODE        por defecto 5
-#   VERSION_NAME        por defecto 1.0
+#   VERSION_CODE        por defecto 6
+#   VERSION_NAME        por defecto 1.0.1
 #   KEYSTORE            ruta del .jks de firma (por defecto keystore/release.jks)
 #   KEYSTORE_PASS_FILE  fichero con la contrasena del keystore (por defecto keystore/pass.txt)
 #   KEYSTORE_DNAME      nombre del certificado, solo si hay que crear un keystore de prueba
@@ -23,8 +23,8 @@ export PATH="$JAVA_HOME/bin:$PATH"
 AJ="${ANDROID_JAR:-$SDK/android-35/android.jar}"
 PROJ="$(cd "$(dirname "$0")" && pwd)"
 OUT="$PROJ/build"
-VERSION_CODE="${VERSION_CODE:-5}"
-VERSION_NAME="${VERSION_NAME:-1.0}"
+VERSION_CODE="${VERSION_CODE:-6}"
+VERSION_NAME="${VERSION_NAME:-1.0.1}"
 OUT_APK="$PROJ/desde-cuando-$VERSION_NAME.apk"
 KS="${KEYSTORE:-$PROJ/keystore/release.jks}"
 KSPASSFILE="${KEYSTORE_PASS_FILE:-$PROJ/keystore/pass.txt}"

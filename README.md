@@ -5,8 +5,15 @@ cuentas, sin internet y sin copia en la nube: los datos se quedan en el móvil.
 
 ## Capturas
 
-Pendientes de añadir. Irán en `docs/capturas/`: la lista, el diálogo de alta y el menú, en tema claro
-y en tema oscuro.
+La lista, en tema claro y en tema oscuro:
+
+<img src="docs/capturas/lista-claro.png" width="240" alt="Lista en tema claro"> <img src="docs/capturas/lista-oscuro.png" width="240" alt="Lista en tema oscuro">
+
+El menú:
+
+<img src="docs/capturas/menu.png" width="240" alt="Menú">
+
+Falta la captura del diálogo de alta (`nuevo-seguimiento.png`); se añade en cuanto esté.
 
 ## Qué hace
 

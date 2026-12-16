@@ -420,7 +420,7 @@ public class MainActivity extends Activity {
         content.setPadding(dp(24), dp(8), dp(24), 0);
 
         final EditText nameIn = new EditText(this);
-        nameIn.setHint("Nombre (por ejemplo, cabezal del cepillo)");
+        nameIn.setHint("Nombre (por ejemplo, cepillo)");
         nameIn.setSingleLine(true);
         nameIn.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         nameIn.setTextColor(p.texto);
