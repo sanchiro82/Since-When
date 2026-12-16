@@ -29,20 +29,14 @@ El menú y el alta de un seguimiento:
 
 Android 8 o superior. No hace falta cuenta ni conexión.
 
-Es la primera versión pública. Va firmada con una llave nueva, así que no se instala encima de las
-pruebas anteriores (1.1 y 1.2): exporta a XML, desinstala, instala esta e importa el XML.
-
 ## Permisos
 
 - Notificaciones: para los avisos. Se pide en Android 13 o superior, al activar el primer aviso.
-- Reinicio del móvil: para volver a programar los avisos al encenderlo.
 
 ## El aviso
 
 Suena cuando el contador llega a los días que pusiste, una sola vez por ciclo; reiniciar el contador,
-cambiar la fecha o cambiar los días lo vuelve a armar. Si el móvil estaba apagado a esa hora, avisa al
-encenderlo o al abrir la app. No es exacto: Android puede retrasarlo unos minutos, y más con el móvil
-en reposo profundo.
+cambiar la fecha o cambiar los días lo vuelve a armar.
 
 ## Exportar e importar
 
