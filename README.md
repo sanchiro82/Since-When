@@ -32,11 +32,13 @@ Android 8 o superior. No hace falta cuenta ni conexión.
 ## Permisos
 
 - Notificaciones: para los avisos. Se pide en Android 13 o superior, al activar el primer aviso.
+- Reinicio del móvil: para volver a programar los avisos al encenderlo.
 
 ## El aviso
 
 Suena cuando el contador llega a los días que pusiste, una sola vez por ciclo; reiniciar el contador,
-cambiar la fecha o cambiar los días lo vuelve a armar.
+cambiar la fecha o cambiar los días lo vuelve a armar. No es exacto: Android puede retrasarlo unos
+minutos, sobre todo con el móvil en reposo profundo.
 
 ## Exportar e importar
 
