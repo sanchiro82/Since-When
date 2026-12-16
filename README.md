@@ -9,11 +9,9 @@ La lista, en tema claro y en tema oscuro:
 
 <img src="docs/capturas/lista-claro.png" width="240" alt="Lista en tema claro"> <img src="docs/capturas/lista-oscuro.png" width="240" alt="Lista en tema oscuro">
 
-El menú:
+El menú y el alta de un seguimiento:
 
-<img src="docs/capturas/menu.png" width="240" alt="Menú">
-
-Falta la captura del diálogo de alta (`nuevo-seguimiento.png`); se añade en cuanto esté.
+<img src="docs/capturas/menu.png" width="240" alt="Menú"> <img src="docs/capturas/nuevo-seguimiento.png" width="240" alt="Nuevo seguimiento">
 
 ## Qué hace
 
