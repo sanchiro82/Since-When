@@ -1,0 +1,22 @@
+# Cosas de compilación y de firma que no van al repositorio.
+
+# Salidas de build.sh
+build/
+build-test/
+desde-cuando-*.apk
+*.idsig
+
+# Llave de firma: nunca se sube. Sin ella no se pueden publicar actualizaciones, pero
+# tampoco puede quedar en un repositorio público.
+keystore/
+*.jks
+*.keystore
+pass.txt
+
+# Zips de entrega
+desde-cuando-*.zip
+
+# Editores y sistema
+.idea/
+*.iml
+.DS_Store

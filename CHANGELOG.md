@@ -1,0 +1,37 @@
+# Cambios
+
+## 1.0 — 16 de diciembre de 2026
+
+Primera versión pública.
+
+- Lista de seguimientos con el tiempo transcurrido en días, horas y minutos.
+- Alta con nombre, fecha de inicio (ahora o anterior, nunca futura) y aviso opcional.
+- Reiniciar el contador, editar y borrar, con confirmación.
+- Aviso por seguimiento: avisa una sola vez por ciclo y se vuelve a armar al reiniciar el contador o
+  cambiar la fecha o los días. Si el móvil estaba apagado a esa hora, avisa al encenderlo o al abrir
+  la app. La alarma no es exacta: Android puede retrasarla unos minutos.
+- Exportar e importar todos los seguimientos en un XML, para pasarlos a otro móvil o guardar copia.
+- Tema claro, oscuro o el del sistema, a elegir en el menú y recordado entre arranques.
+- Sin cuentas, sin internet y sin copia en la nube: los datos se quedan en el móvil.
+- Firma nueva. Las pruebas privadas anteriores (1.1 y 1.2) no se instalan encima: exportar a XML,
+  desinstalar, instalar esta e importar.
+
+Las 1.1 y 1.2 fueron pruebas privadas antes de publicar; se quedan aquí como historial.
+
+## 1.2 — 14 de diciembre de 2026
+
+- **Aviso opcional por seguimiento.** Campo «Aviso (opcional)» en el diálogo de alta y edición: los
+  días desde el inicio a los que avisar. Vacío es sin aviso; se aceptan de 1 a 3650 días. Avisa una
+  sola vez por ciclo; reiniciar el contador, cambiar la fecha o cambiar los días lo vuelve a armar.
+  Si el móvil estaba apagado, avisa al encenderlo o al abrir la app. Sin permiso de notificaciones
+  no se pierde: queda pendiente y sale en cuanto se concede.
+- **Tres nombres distintos:** lanzador «¿Desde?», cabecera «¿Desde cuándo?» y nombre sugerido al
+  exportar «desde cuando-AAAA-MM-DD.xml».
+- **Icono nuevo:** un calendario con un reloj dentro.
+
+## 1.1 — 14 de diciembre de 2026
+
+- Nombre «¿Desde cuándo?» en el lanzador y en la cabecera.
+- Botones Editar / Reiniciar / Borrar separados, que bajan a otra fila si no caben (`ChipFlow`).
+- El pie de pantalla ya no se corta en apaisado (insets a los cuatro lados).
+- Firma nueva (la llave de la 1.0 privada se perdió). Por eso la 1.1 no se instala encima de ella.

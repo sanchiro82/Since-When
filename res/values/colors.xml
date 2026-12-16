@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fondo del icono del lanzador. -->
+    <color name="icon_bg">#101826</color>
+
+    <!-- Paleta oscura (la de siempre). -->
+    <color name="fondo_oscuro">#0E1116</color>
+    <color name="tarjeta_oscuro">#181E27</color>
+    <color name="chip_oscuro">#232C3A</color>
+    <color name="texto_oscuro">#F2F5F9</color>
+    <color name="apagado_oscuro">#98A2B3</color>
+    <color name="tenue_oscuro">#6B7684</color>
+    <color name="pista_oscuro">#7C8798</color>
+    <color name="acento_oscuro">#4ADE80</color>
+    <color name="ripple_oscuro">#40FFFFFF</color>
+
+    <!-- Paleta clara. Textos y acentos oscurecidos para que el contraste llegue a 4,5:1
+         sobre blanco; el verde brillante se queda solo en el boton + (texto oscuro encima). -->
+    <color name="fondo_claro">#F5F7FB</color>
+    <color name="tarjeta_claro">#FFFFFF</color>
+    <color name="chip_claro">#E6EBF3</color>
+    <color name="texto_claro">#101826</color>
+    <color name="apagado_claro">#5A6678</color>
+    <color name="tenue_claro">#5C6674</color>
+    <color name="pista_claro">#616B78</color>
+    <color name="acento_claro">#146B34</color>
+    <color name="ripple_claro">#1F101826</color>
+
+    <!-- Comunes a los dos temas. -->
+    <color name="acento_boton">#4ADE80</color>
+    <color name="sobre_acento">#0B1410</color>
+    <color name="ripple_acento">#55FFFFFF</color>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Icono de la 1.2: un calendario (la forma principal, para que no se confunda con la app
+  Reloj de Android) con un reloj dentro. Decision de Javier, 14 dic 2026.
+  Lienzo adaptativo 108x108; el dibujo cabe en la zona segura central de 66x66.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- anillas del calendario -->
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M41.00,23.00 H41.00 A3.00,3.00 0 0 1 44.00,26.00 V32.00 A3.00,3.00 0 0 1 41.00,35.00 H41.00 A3.00,3.00 0 0 1 38.00,32.00 V26.00 A3.00,3.00 0 0 1 41.00,23.00 Z" />
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M67.00,23.00 H67.00 A3.00,3.00 0 0 1 70.00,26.00 V32.00 A3.00,3.00 0 0 1 67.00,35.00 H67.00 A3.00,3.00 0 0 1 64.00,32.00 V26.00 A3.00,3.00 0 0 1 67.00,23.00 Z" />
+    <!-- cuerpo del calendario -->
+    <path
+        android:fillColor="#F2F5F9"
+        android:pathData="M42.00,31.00 H66.00 A12.00,12.00 0 0 1 78.00,43.00 V65.00 A12.00,12.00 0 0 1 66.00,77.00 H42.00 A12.00,12.00 0 0 1 30.00,65.00 V43.00 A12.00,12.00 0 0 1 42.00,31.00 Z" />
+    <!-- cabecera del calendario -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M42.00,31.00 H66.00 A12.00,12.00 0 0 1 78.00,43.00 V44.00 H30.00 V43.00 A12.00,12.00 0 0 1 42.00,31.00 Z" />
+    <!-- reloj dentro del calendario -->
+    <path
+        android:fillColor="#101826"
+        android:pathData="M54.00,48.00 A12.00,12.00 0 1 1 54.00,72.00 A12.00,12.00 0 1 1 54.00,48.00 Z" />
+    <path
+        android:strokeColor="#F2F5F9"
+        android:strokeWidth="3.00"
+        android:strokeLineCap="round"
+        android:pathData="M54.00,60.00 V52.00" />
+    <path
+        android:strokeColor="#F2F5F9"
+        android:strokeWidth="3.00"
+        android:strokeLineCap="round"
+        android:pathData="M54.00,60.00 H60.00" />
+    <path
+        android:fillColor="#4ADE80"
+        android:pathData="M54.00,58.00 A2.00,2.00 0 1 1 54.00,62.00 A2.00,2.00 0 1 1 54.00,58.00 Z" />
+</vector>

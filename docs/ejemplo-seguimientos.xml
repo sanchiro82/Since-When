@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ejemplo con datos inventados, para ver el formato que exporta la app. -->
+<seguimientos version="1" generado="2026-06-20T18:00:00+02:00">
+  <seguimiento nombre="Filtro del agua" inicio="2026-01-15T10:00:00+01:00" inicio_ms="1768467600000" aviso_dias="180"/>
+  <seguimiento nombre="Pilas del mando" inicio="2026-04-02T09:30:00+02:00" inicio_ms="1775115000000" aviso_dias="90" aviso_hecho_ms="1777620600000"/>
+  <seguimiento nombre="Revisión del coche" inicio="2026-06-20T18:00:00+02:00" inicio_ms="1781971200000"/>
+</seguimientos>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Etiqueta debajo del icono en el lanzador (decision de Javier, 14 dic 2026). -->
+    <string name="app_name">¿Desde?</string>
+    <!-- Titulo dentro de la app: se queda el nombre completo. -->
+    <string name="app_titulo">¿Desde cuándo?</string>
+    <string name="canal_avisos">Avisos de seguimientos</string>
+    <string name="canal_avisos_desc">Avisa cuando un seguimiento llega a los días que pusiste.</string>
+</resources>

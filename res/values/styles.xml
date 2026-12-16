@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema base que figura en el manifiesto. MainActivity lo cambia en onCreate por
+         AppThemeOscuro o AppThemeClaro segun la preferencia (claro, oscuro o seguir al sistema). -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fondo_oscuro</item>
+        <item name="android:statusBarColor">@color/fondo_oscuro</item>
+        <item name="android:navigationBarColor">@color/fondo_oscuro</item>
+        <item name="android:colorAccent">@color/acento_oscuro</item>
+        <item name="android:colorPrimary">@color/fondo_oscuro</item>
+        <item name="android:colorPrimaryDark">@color/fondo_oscuro</item>
+        <item name="android:colorBackground">@color/fondo_oscuro</item>
+        <item name="android:textColorPrimary">@color/texto_oscuro</item>
+        <item name="android:textColorSecondary">@color/apagado_oscuro</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="AppThemeOscuro" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fondo_oscuro</item>
+        <item name="android:statusBarColor">@color/fondo_oscuro</item>
+        <item name="android:navigationBarColor">@color/fondo_oscuro</item>
+        <item name="android:colorAccent">@color/acento_oscuro</item>
+        <item name="android:colorPrimary">@color/fondo_oscuro</item>
+        <item name="android:colorPrimaryDark">@color/fondo_oscuro</item>
+        <item name="android:colorBackground">@color/fondo_oscuro</item>
+        <item name="android:textColorPrimary">@color/texto_oscuro</item>
+        <item name="android:textColorSecondary">@color/apagado_oscuro</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="AppThemeClaro" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/fondo_claro</item>
+        <item name="android:statusBarColor">@color/fondo_claro</item>
+        <item name="android:navigationBarColor">@color/fondo_claro</item>
+        <item name="android:colorAccent">@color/acento_claro</item>
+        <item name="android:colorPrimary">@color/fondo_claro</item>
+        <item name="android:colorPrimaryDark">@color/fondo_claro</item>
+        <item name="android:colorBackground">@color/fondo_claro</item>
+        <item name="android:textColorPrimary">@color/texto_claro</item>
+        <item name="android:textColorSecondary">@color/apagado_claro</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
