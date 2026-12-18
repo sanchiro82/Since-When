@@ -65,6 +65,9 @@ public class MainActivity extends Activity {
     /** Idioma de las fechas y los números: el que tenga la app puesta en ese momento. */
     private Locale loc = Locale.getDefault();
 
+    /** Etiqueta del idioma con el que están montadas las vistas de esta pantalla. */
+    private String idiomaPintado = "";
+
     private TrackerStore store;
     private final List<Tracker> trackers = new ArrayList<Tracker>();
     private final List<Row> rows = new ArrayList<Row>();
@@ -76,6 +79,13 @@ public class MainActivity extends Activity {
         public void run() {
             refreshElapsed();
             handler.postDelayed(this, 1000L);
+        }
+    };
+
+    /** Se lanza al cambiar de idioma: mira si los recursos ya están en el nuevo. */
+    private final Runnable mirarIdioma = new Runnable() {
+        public void run() {
+            comprobarIdioma();
         }
     };
 
@@ -98,6 +108,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         p = Paleta.de(this);
         loc = getResources().getConfiguration().getLocales().get(0);
+        idiomaPintado = idiomaTag();
         aplicarBarras();
         store = new TrackerStore(getFilesDir());
         trackers.addAll(store.load());
@@ -109,6 +120,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        comprobarIdioma();
         handler.post(ticker);
         revisarAvisos();
     }
@@ -641,6 +653,31 @@ public class MainActivity extends Activity {
                 .show();
     }
 
+    /** Etiqueta del idioma que la app tiene puesto ahora mismo, el de sus recursos. */
+    private String idiomaTag() {
+        return getResources().getConfiguration().getLocales().get(0).toLanguageTag();
+    }
+
+    /**
+     * Si los recursos ya están en otro idioma que el que se usó para montar las vistas, se vuelven
+     * a montar. Android 13 cambia el idioma de los recursos de la app al elegirlo, pero no siempre
+     * vuelve a crear la pantalla: sin esto, los textos fijos se quedaban en el idioma anterior y
+     * solo cambiaban los que se escriben al vuelo (el contador).
+     */
+    private void comprobarIdioma() {
+        String actual = idiomaTag();
+        if (actual.equals(idiomaPintado)) {
+            return;
+        }
+        idiomaPintado = actual;
+        loc = getResources().getConfiguration().getLocales().get(0);
+        rows.clear();
+        trackers.clear();
+        trackers.addAll(store.load());
+        setContentView(buildScreen());
+        renderList();
+    }
+
     /** El selector de idioma de la app existe a partir de Android 13. */
     private boolean idiomaDisponible() {
         return Build.VERSION.SDK_INT >= 33;
@@ -710,11 +747,16 @@ public class MainActivity extends Activity {
         }
         try {
             lm.setApplicationLocales(lista);
-            recreate();
         } catch (RuntimeException e) {
             // Si Android no acepta el cambio, se queda como estaba y se dice, en vez de fingir.
             toast(getString(R.string.toast_lang_failed));
+            return;
         }
+        // Los recursos pueden cambiar un instante después: se mira ya y otra vez en seguida.
+        // No se usa recreate(): si se adelanta al cambio, la pantalla se vuelve a montar con el
+        // idioma viejo y se queda así.
+        handler.post(mirarIdioma);
+        handler.postDelayed(mirarIdioma, 300L);
     }
 
     /** Claro, oscuro o seguir al sistema. Se guarda y la pantalla se vuelve a crear. */
