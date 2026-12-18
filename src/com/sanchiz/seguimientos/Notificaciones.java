@@ -61,7 +61,7 @@ public final class Notificaciones {
         }
         PendingIntent pi = PendingIntent.getActivity(c, REQ_ABRIR, abrir, flags);
         long vence = Avisos.venceMs(t.startedAtMs, t.avisoDias);
-        String cuerpo = Avisos.cuerpoAviso(t.avisoDias, ahoraMs - vence);
+        String cuerpo = Textos.cuerpoAviso(c, t.avisoDias, ahoraMs - vence);
         Notification.Builder b = new Notification.Builder(c, CANAL);
         b.setSmallIcon(R.drawable.ic_aviso);
         b.setContentTitle(t.name == null ? c.getString(R.string.app_titulo) : t.name);

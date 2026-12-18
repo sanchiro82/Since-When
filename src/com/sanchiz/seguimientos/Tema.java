@@ -42,8 +42,10 @@ public final class Tema {
         return ModoTema.oscuro(leer(c), ui == Configuration.UI_MODE_NIGHT_YES);
     }
 
-    public static String etiqueta(int modo) {
-        return ModoTema.etiqueta(modo);
+    public static String etiqueta(Context c, int modo) {
+        String[] etiquetas = new String[] {
+                c.getString(R.string.theme_system), c.getString(R.string.theme_light), c.getString(R.string.theme_dark)};
+        return ModoTema.etiqueta(modo, etiquetas);
     }
 
     /**

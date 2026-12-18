@@ -1,56 +1,63 @@
-# ¿Desde cuándo?
+# Since When?
 
-App de Android para apuntar cuándo cambiaste algo y ver cuánto tiempo lleva. Una pantalla, sin
-cuentas, sin internet y sin copia en la nube: los datos se quedan en el móvil.
+Android app to note when you last changed something and see how long it has been. One screen, no
+accounts, no internet and no cloud backup: the data stays on the phone.
 
-## Capturas
+This is my own personal app. I published it because someone might find it useful, not because it is
+a product: it has no roadmap, no support and no analytics.
 
-La lista, en tema claro y en tema oscuro:
+[Versión en español](README.es.md)
 
-<img src="docs/capturas/lista-claro.png" width="240" alt="Lista en tema claro"> <img src="docs/capturas/lista-oscuro.png" width="240" alt="Lista en tema oscuro">
+## Screenshots
 
-El menú y el alta de un seguimiento:
+The list, in light and dark theme:
 
-<img src="docs/capturas/menu.png" width="240" alt="Menú"> <img src="docs/capturas/nuevo-seguimiento.png" width="240" alt="Nuevo seguimiento">
+<img src="docs/capturas/lista-claro.png" width="240" alt="List in light theme"> <img src="docs/capturas/lista-oscuro.png" width="240" alt="List in dark theme">
 
-## Qué hace
+The menu and the new tracker dialog:
 
-- Lista de seguimientos con el tiempo transcurrido en días, horas y minutos.
-- Alta con nombre, fecha de inicio (ahora o anterior, nunca futura) y aviso opcional.
-- Reiniciar el contador, editar y borrar, con confirmación.
-- Aviso por seguimiento: te avisa cuando llega a los días que elijas.
-- Tema claro, oscuro o el del móvil, a elegir en el menú.
+<img src="docs/capturas/menu.png" width="240" alt="Menu"> <img src="docs/capturas/nuevo-seguimiento.png" width="240" alt="New tracker">
 
-## Instalación
+## What it does
 
-1. Descarga el APK de la última versión (Releases).
-2. Ábrelo en el móvil y acepta instalar desde esa fuente.
-3. Instala.
+- List of trackers with the time elapsed in days, hours and minutes.
+- New tracker with a name, a start date (now or earlier, never in the future) and an optional alert.
+- Reset the counter, edit and delete, each with a confirmation.
+- One alert per tracker: it tells you when it reaches the days you choose.
+- Light, dark or system theme, picked in the menu.
+- In English and in Spanish. English is the base language, so any other phone opens it in English;
+  on Android 13 or later the menu has a language setting with System, English and Español.
 
-Android 8 o superior. No hace falta cuenta ni conexión.
+## Installation
 
-## Permisos
+1. Download the APK of the latest version (Releases).
+2. Open it on the phone and accept installing from that source.
+3. Install.
 
-- Notificaciones: para los avisos. Se pide en Android 13 o superior, al activar el primer aviso.
-- Reinicio del móvil: para volver a programar los avisos al encenderlo.
+Android 8 or later. No account and no connection needed.
 
-## El aviso
+## Permissions
 
-Suena cuando el contador llega a los días que pusiste, una sola vez por ciclo; reiniciar el contador,
-cambiar la fecha o cambiar los días lo vuelve a armar. No es exacto: Android puede retrasarlo unos
-minutos, sobre todo con el móvil en reposo profundo.
+- Notifications: for the alerts. Requested on Android 13 or later, when you set the first alert.
+- Restart the phone: to reschedule the alerts when you turn it on.
 
-## Exportar e importar
+## The alert
 
-Exporta e importa todos los seguimientos en un XML, para pasarlos a otro móvil o guardar una copia.
+It fires when the counter reaches the days you set, once per cycle; resetting the counter, changing
+the date or changing the days arms it again. It is not exact: Android can delay it by a few minutes,
+especially with the phone in deep sleep.
 
-## Compilar
+## Export and import
 
-Necesita un JDK 17 y las build-tools 35 de Android; `build.sh` lo hace todo sin Gradle:
-`ANDROID_SDK=/ruta/al/sdk JAVA_HOME=/ruta/al/jdk17 ./build.sh`.
+It exports and imports all the trackers in an XML, to move them to another phone or keep a copy.
 
-## Licencia
+## Build
 
-MIT. Ver [LICENSE](LICENSE).
+It needs a JDK 17 and the Android build-tools 35; `build.sh` does everything without Gradle:
+`ANDROID_SDK=/path/to/sdk JAVA_HOME=/path/to/jdk17 ./build.sh`.
 
-Si haces un fork, escríbeme por aquí (abre un issue), me hará ilusión.
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+If you fork it, drop me a line here (open an issue), it will make my day.

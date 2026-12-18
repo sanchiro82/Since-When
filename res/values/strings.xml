@@ -1,9 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- English is the base language: any phone that is not in Spanish opens the app in English. -->
 <resources>
-    <!-- Etiqueta debajo del icono en el lanzador (decision de Javier, 14 dic 2026). -->
-    <string name="app_name">¿Desde?</string>
-    <!-- Titulo dentro de la app: se queda el nombre completo. -->
-    <string name="app_titulo">¿Desde cuándo?</string>
-    <string name="canal_avisos">Avisos de seguimientos</string>
-    <string name="canal_avisos_desc">Avisa cuando un seguimiento llega a los días que pusiste.</string>
+    <!-- Launcher label under the icon (short on purpose: the full name gets cut). -->
+    <string name="app_name">Since?</string>
+    <!-- Title inside the app: the full name. -->
+    <string name="app_titulo">Since When?</string>
+    <string name="canal_avisos">Tracker alerts</string>
+    <string name="canal_avisos_desc">Tells you when a tracker reaches the days you set.</string>
+
+    <!-- Main screen -->
+    <string name="cd_more">More options</string>
+    <string name="cd_add">New tracker</string>
+    <string name="subtitle">How long it has been since you last changed each thing</string>
+    <string name="empty">No trackers yet.\n\nTap + to add the first one: give it a name and choose whether it starts now or on an earlier date.</string>
+    <string name="footer">Data is kept only on this phone. Export to XML to move it to another phone.</string>
+    <string name="since_prefix">Since %s</string>
+    <string name="label_elapsed">It has been</string>
+    <string name="total_less_1h">less than 1 h in total</string>
+    <string name="total_h">%s h in total</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_close">Close</string>
+
+    <!-- Start date, as shown on the card and in the dialog -->
+    <string name="date_short">HH:mm</string>
+    <string name="date_full_pattern">d MMM yyyy, HH:mm</string>
+    <string name="date_day_pattern">d MMM yyyy</string>
+    <string name="time_now">now (%s)</string>
+    <string name="time_today">today, %s</string>
+    <string name="time_yesterday">yesterday, %s</string>
+
+    <!-- New / edit tracker dialog -->
+    <string name="dlg_title_new">New tracker</string>
+    <string name="dlg_title_edit">Edit tracker</string>
+    <string name="dlg_name_hint">Name (for example, brush)</string>
+    <string name="dlg_start_label">Start</string>
+    <string name="dlg_change_date">Change date</string>
+    <string name="dlg_aviso_label">Alert (optional)</string>
+    <string name="dlg_aviso_hint">No alert</string>
+    <string name="dlg_aviso_help">Days from the start at which to alert you. Leave it empty for no alert.</string>
+    <string name="dlg_btn_start">Start</string>
+    <string name="dlg_btn_save">Save</string>
+    <string name="dlg_time_title">Start time</string>
+    <string name="dlg_date_title">Start date</string>
+    <string name="err_name">Give it a name</string>
+    <string name="err_dias">Enter a number of days between 1 and 3650, or leave it empty</string>
+
+    <!-- Reset and delete confirmations -->
+    <string name="reset_title">Reset «%s»</string>
+    <string name="reset_msg">The counter starts again now. The previous start date is lost. The alert, if it has one, also counts again from now.</string>
+    <string name="reset_toast">«%s» reset</string>
+    <string name="delete_title">Delete «%s»</string>
+    <string name="delete_msg">It is removed from the list. This cannot be undone.</string>
+
+    <!-- Menu -->
+    <string name="menu_export">Export to XML</string>
+    <string name="menu_import">Import from XML</string>
+    <string name="menu_theme">Theme: %s</string>
+    <string name="menu_language">Language: %s</string>
+    <string name="menu_notifications">Allow notifications</string>
+    <string name="menu_about">About</string>
+    <string name="theme_title">Theme</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="lang_title">Language</string>
+    <string name="lang_system">System</string>
+    <string name="lang_english">English</string>
+    <string name="lang_spanish">Español</string>
+
+    <!-- About -->
+    <string name="about_msg">Note the date you changed something and it counts how long it has been, in days, hours and minutes.\n\nEach tracker can alert you when it reaches the days you choose. The alert fires on this phone, with no internet.\n\nThe XML takes all your trackers to another phone.\n\nYour data never leaves this phone.</string>
+
+    <!-- Toasts and import dialog -->
+    <string name="toast_save_failed">Couldn\'t save the changes</string>
+    <string name="toast_nothing_export">There is nothing to export</string>
+    <string name="toast_no_save_picker">This phone has no file picker for saving</string>
+    <string name="toast_no_open_picker">This phone has no file picker</string>
+    <string name="toast_write_failed">Couldn\'t write the file</string>
+    <string name="toast_open_failed">Couldn\'t open the file</string>
+    <string name="toast_read_failed">Couldn\'t read the file</string>
+    <string name="toast_lang_failed">Couldn\'t change the language</string>
+    <string name="err_xml_invalido">The file is not a valid XML.</string>
+    <string name="err_xml_vacio">The XML file is empty.</string>
+    <string name="err_xml_sin_items">The file doesn\'t contain any tracker.</string>
+    <string name="import_question">How do you want to import them?</string>
+    <string name="import_replace">Replace everything</string>
+    <string name="import_add">Add</string>
+    <string name="toast_settings_path">Open Settings &gt; Apps &gt; %s &gt; Notifications</string>
+    <string name="toast_alerts_on">Alerts on</string>
+    <string name="toast_alerts_denied">Without notification permission the alert can\'t appear. You can turn it on in Settings.</string>
+
+    <!-- Alert line on the card -->
+    <string name="ya_ha_llegado">it has arrived</string>
+    <string name="avisado_el"> · alerted %s</string>
+    <string name="sin_permiso"> · notification permission missing</string>
+
+    <!-- Plurals -->
+    <plurals name="dias">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="faltan">
+        <item quantity="one">%d day to go</item>
+        <item quantity="other">%d days to go</item>
+    </plurals>
+    <plurals name="aviso_linea">
+        <item quantity="one">Alert at 1 day</item>
+        <item quantity="other">Alert at %d days</item>
+    </plurals>
+    <plurals name="aviso_cuerpo">
+        <item quantity="one">It has reached the 1 day you set.</item>
+        <item quantity="other">It has reached the %d days you set.</item>
+    </plurals>
+    <plurals name="aviso_cuerpo_tarde">
+        <item quantity="one">%s (%d day late)</item>
+        <item quantity="other">%s (%d days late)</item>
+    </plurals>
+    <plurals name="exportados">
+        <item quantity="one">Exported %d tracker</item>
+        <item quantity="other">Exported %d trackers</item>
+    </plurals>
+    <plurals name="importados">
+        <item quantity="one">Imported %d tracker</item>
+        <item quantity="other">Imported %d trackers</item>
+    </plurals>
+    <plurals name="anadidos">
+        <item quantity="one">Added %d tracker</item>
+        <item quantity="other">Added %d trackers</item>
+    </plurals>
+    <plurals name="encontrados">
+        <item quantity="one">1 tracker found</item>
+        <item quantity="other">%d trackers found</item>
+    </plurals>
 </resources>

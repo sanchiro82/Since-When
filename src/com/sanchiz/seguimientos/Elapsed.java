@@ -16,12 +16,22 @@ public final class Elapsed {
         return new long[] {days, hours, minutes};
     }
 
-    /** "52 días, 4 h 12 min" / "4 h 12 min" / "12 min". */
+    /** "52 días, 4 h 12 min" / "4 h 12 min" / "12 min", con los días en español (pruebas de la JVM). */
     public static String format(long elapsedMs) {
+        long[] p = parts(elapsedMs);
+        String dias = p[0] > 0L ? p[0] + (p[0] == 1L ? " día" : " días") : null;
+        return format(elapsedMs, dias);
+    }
+
+    /**
+     * El mismo formato con las palabras del idioma de la app: diasTexto es «52 días», «52 days»
+     * o null cuando no hay días que enseñar. Las horas y los minutos se abrevian igual en los dos.
+     */
+    public static String format(long elapsedMs, String diasTexto) {
         long[] p = parts(elapsedMs);
         StringBuilder sb = new StringBuilder();
         if (p[0] > 0L) {
-            sb.append(p[0]).append(p[0] == 1L ? " día" : " días");
+            sb.append(diasTexto != null ? diasTexto : p[0] + (p[0] == 1L ? " día" : " días"));
             sb.append(", ").append(p[1]).append(" h ").append(p[2]).append(" min");
         } else if (p[1] > 0L) {
             sb.append(p[1]).append(" h ").append(p[2]).append(" min");

@@ -30,6 +30,31 @@ public final class TrackerXml {
     public static final String ROOT = "seguimientos";
     public static final String ITEM = "seguimiento";
 
+    /** El archivo no es un XML. */
+    public static final int ERR_XML = 1;
+    /** El XML no tiene elemento raiz. */
+    public static final int ERR_VACIO = 2;
+    /** El XML es correcto pero no trae ningun seguimiento. */
+    public static final int ERR_SIN_ITEMS = 3;
+
+    /**
+     * Error de lectura con un codigo, no con un texto: el mensaje lo pone la app en el idioma
+     * que toque (ver MainActivity.mensajeError), asi el mismo archivo se explica en los dos.
+     */
+    public static final class Error extends IOException {
+        public final int codigo;
+
+        Error(int codigo, Throwable causa) {
+            super("xml-" + codigo, causa);
+            this.codigo = codigo;
+        }
+
+        Error(int codigo) {
+            super("xml-" + codigo);
+            this.codigo = codigo;
+        }
+    }
+
     private static final String[] NAME_ATTRS = {
             "nombre", "name", "titulo", "title", "descripcion", "label", "elemento", "item"
     };
@@ -111,16 +136,16 @@ public final class TrackerXml {
             });
             doc = b.parse(in);
         } catch (Exception e) {
-            throw new IOException("El archivo no es un XML válido.", e);
+            throw new Error(ERR_XML, e);
         }
         Element root = doc.getDocumentElement();
         if (root == null) {
-            throw new IOException("El archivo XML está vacío.");
+            throw new Error(ERR_VACIO);
         }
         List<Tracker> out = new ArrayList<Tracker>();
         walk(root, out, 0);
         if (out.isEmpty()) {
-            throw new IOException("El archivo no contiene ningún seguimiento.");
+            throw new Error(ERR_SIN_ITEMS);
         }
         return out;
     }

@@ -50,7 +50,7 @@ public class AvisoTests {
             for (int i = 0; i < plan.avisar.size(); i++) {
                 Tracker t = plan.avisar.get(i);
                 long vence = Avisos.venceMs(t.startedAtMs, t.avisoDias);
-                mostradas.add(t.name + " | " + Avisos.cuerpoAviso(t.avisoDias, ahora - vence));
+                mostradas.add(t.name + " | retraso " + Avisos.retrasoDias(ahora - vence));
                 Avisos.marcarAvisado(t, ahora);
                 n++;
             }
@@ -167,20 +167,17 @@ public class AvisoTests {
         check("3650 vale", Integer.valueOf(3650), Integer.valueOf(Avisos.parseDias("3650")));
 
         System.out.println();
-        System.out.println("== Textos del aviso ==");
-        check("90 dias", "Ha llegado a los 90 días que pusiste.", Avisos.cuerpoAviso(90, 0L));
-        check("1 dia", "Ha llegado al día que pusiste.", Avisos.cuerpoAviso(1, 0L));
-        check("con retraso de horas: como si fuera puntual", "Ha llegado a los 90 días que pusiste.",
-                Avisos.cuerpoAviso(90, 3600000L));
-        check("con 3 dias de retraso", "Llegó a los 90 días que pusiste hace 3 días.",
-                Avisos.cuerpoAviso(90, 3 * DIA + 1000L));
-        check("con 1 dia de retraso", "Llegó al día que pusiste hace 1 día.", Avisos.cuerpoAviso(1, DIA));
-        check("faltan 12 dias", "faltan 12 días", Avisos.faltanTexto(T0, T0 + 12 * DIA));
-        check("falta 1 dia", "falta 1 día", Avisos.faltanTexto(T0, T0 + DIA));
-        check("falta 1 dia y un minuto", "faltan 2 días", Avisos.faltanTexto(T0, T0 + DIA + 60000L));
-        check("ya llego", "ya ha llegado", Avisos.faltanTexto(T0 + DIA, T0));
-        check("etiqueta 90", "90 días", Avisos.etiquetaDias(90));
-        check("etiqueta 1", "1 día", Avisos.etiquetaDias(1));
+        System.out.println("== Cuentas del aviso (el texto lo pone la app en su idioma) ==");
+        check("retraso 0 si es puntual", Long.valueOf(0L), Long.valueOf(Avisos.retrasoDias(0L)));
+        check("unas horas de retraso no son un dia", Long.valueOf(0L), Long.valueOf(Avisos.retrasoDias(3600000L)));
+        check("3 dias de retraso", Long.valueOf(3L), Long.valueOf(Avisos.retrasoDias(3 * DIA + 1000L)));
+        check("retraso negativo no resta", Long.valueOf(0L), Long.valueOf(Avisos.retrasoDias(-5 * DIA)));
+        check("faltan 12 dias", Long.valueOf(12L), Long.valueOf(Avisos.diasQueFaltan(T0, T0 + 12 * DIA)));
+        check("falta 1 dia", Long.valueOf(1L), Long.valueOf(Avisos.diasQueFaltan(T0, T0 + DIA)));
+        check("un minuto de mas ya cuenta como dos dias", Long.valueOf(2L),
+                Long.valueOf(Avisos.diasQueFaltan(T0, T0 + DIA + 60000L)));
+        check("ya ha llegado", Long.valueOf(-1L), Long.valueOf(Avisos.diasQueFaltan(T0 + DIA, T0)));
+        check("sin vencimiento", Long.valueOf(-1L), Long.valueOf(Avisos.diasQueFaltan(T0, -1L)));
 
         System.out.println();
         System.out.println("== El cambio de hora no mueve el aviso ==");
@@ -267,7 +264,7 @@ public class AvisoTests {
 
         int n2 = revisarYProgramar(d1, T0 + 90 * DIA + 30000L, true, mostradas, alarma);
         check("al dia 90 avisa una vez", Integer.valueOf(1), Integer.valueOf(n2));
-        check("con este texto", "Filtro del agua | Ha llegado a los 90 días que pusiste.", mostradas.get(0));
+        check("con este retraso", "Filtro del agua | retraso 0", mostradas.get(0));
         check("y ya no queda alarma pendiente", Long.valueOf(-1L), Long.valueOf(alarma[0]));
 
         int n3 = revisarYProgramar(d1, T0 + 91 * DIA, true, mostradas, alarma);
@@ -294,7 +291,7 @@ public class AvisoTests {
         long[] a2 = new long[] {-1L};
         int n4 = revisarYProgramar(d2, T0 + 95 * DIA, true, m2, a2);
         check("avisa al volver a mirar", Integer.valueOf(1), Integer.valueOf(n4));
-        check("y dice que llego hace 5 dias", "Filtro del agua | Llegó a los 90 días que pusiste hace 5 días.", m2.get(0));
+        check("y dice que llego hace 5 dias", "Filtro del agua | retraso 5", m2.get(0));
 
         System.out.println();
         System.out.println("== En el movil: sin permiso de notificaciones ==");
@@ -375,7 +372,7 @@ public class AvisoTests {
         long[] a6 = new long[] {-1L};
         check("con 100 dias ya pasados, avisa al momento", Integer.valueOf(1),
                 Integer.valueOf(revisarYProgramar(d6, ahoraEdicion, true, m6, a6)));
-        check("y dice cuanto hace", "Cabezal | Llegó a los 90 días que pusiste hace 10 días.", m6.get(0));
+        check("y dice cuanto hace", "Cabezal | retraso 10", m6.get(0));
 
         System.out.println();
         System.out.println("== No perder la marca si el receptor avisa con la pantalla abierta ==");

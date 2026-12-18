@@ -32,14 +32,18 @@ public final class ModoTema {
         return sistemaOscuro;
     }
 
-    public static String etiqueta(int modo) {
+    /**
+     * Etiqueta del modo, en el idioma que se pase: etiquetas[0] es «seguir al sistema»,
+     * [1] el claro y [2] el oscuro. Los textos viven en los recursos de la app.
+     */
+    public static String etiqueta(int modo, String[] etiquetas) {
         int m = normaliza(modo);
         if (m == CLARO) {
-            return "Claro";
+            return etiquetas[1];
         }
         if (m == OSCURO) {
-            return "Oscuro";
+            return etiquetas[2];
         }
-        return "Seguir al sistema";
+        return etiquetas[0];
     }
 }

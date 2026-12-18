@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Traducción al español. El inglés es el idioma base. -->
+<resources>
+    <!-- Etiqueta debajo del icono en el lanzador (decision de Javier, 14 dic 2026). -->
+    <string name="app_name">¿Desde?</string>
+    <!-- Titulo dentro de la app: se queda el nombre completo. -->
+    <string name="app_titulo">¿Desde cuándo?</string>
+    <string name="canal_avisos">Avisos de seguimientos</string>
+    <string name="canal_avisos_desc">Avisa cuando un seguimiento llega a los días que pusiste.</string>
+
+    <!-- Pantalla principal -->
+    <string name="cd_more">Más opciones</string>
+    <string name="cd_add">Nuevo seguimiento</string>
+    <string name="subtitle">Cuánto tiempo lleva cada cosa desde que la cambiaste</string>
+    <string name="empty">Todavía no hay seguimientos.\n\nPulsa + para añadir el primero: ponle un nombre y elige si empieza ahora o en una fecha anterior.</string>
+    <string name="footer">Los datos se guardan solo en este móvil. Exporta a XML para pasarlos a otro teléfono.</string>
+    <string name="since_prefix">Desde %s</string>
+    <string name="label_elapsed">Lleva</string>
+    <string name="total_less_1h">menos de 1 h en total</string>
+    <string name="total_h">%s h en total</string>
+    <string name="btn_edit">Editar</string>
+    <string name="btn_reset">Reiniciar</string>
+    <string name="btn_delete">Borrar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_close">Cerrar</string>
+
+    <!-- Fecha de inicio, en la tarjeta y en el diálogo -->
+    <string name="date_short">HH:mm</string>
+    <string name="date_full_pattern">d MMM yyyy, HH:mm</string>
+    <string name="date_day_pattern">d MMM yyyy</string>
+    <string name="time_now">ahora (%s)</string>
+    <string name="time_today">hoy, %s</string>
+    <string name="time_yesterday">ayer, %s</string>
+
+    <!-- Diálogo de alta y edición -->
+    <string name="dlg_title_new">Nuevo seguimiento</string>
+    <string name="dlg_title_edit">Editar seguimiento</string>
+    <string name="dlg_name_hint">Nombre (por ejemplo, cepillo)</string>
+    <string name="dlg_start_label">Inicio</string>
+    <string name="dlg_change_date">Cambiar fecha</string>
+    <string name="dlg_aviso_label">Aviso (opcional)</string>
+    <string name="dlg_aviso_hint">Sin aviso</string>
+    <string name="dlg_aviso_help">Días desde el inicio para que te avise. Déjalo vacío para no avisar.</string>
+    <string name="dlg_btn_start">Empezar</string>
+    <string name="dlg_btn_save">Guardar</string>
+    <string name="dlg_time_title">Hora de inicio</string>
+    <string name="dlg_date_title">Fecha de inicio</string>
+    <string name="err_name">Pon un nombre</string>
+    <string name="err_dias">Pon un número de días entre 1 y 3650, o déjalo vacío</string>
+
+    <!-- Confirmaciones de reiniciar y borrar -->
+    <string name="reset_title">Reiniciar «%s»</string>
+    <string name="reset_msg">El contador vuelve a empezar ahora. La fecha de inicio anterior se pierde. El aviso, si lo tiene, también cuenta de nuevo desde ahora.</string>
+    <string name="reset_toast">«%s» reiniciado</string>
+    <string name="delete_title">Borrar «%s»</string>
+    <string name="delete_msg">Se quita de la lista. No se puede deshacer.</string>
+
+    <!-- Menú -->
+    <string name="menu_export">Exportar a XML</string>
+    <string name="menu_import">Importar desde XML</string>
+    <string name="menu_theme">Tema: %s</string>
+    <string name="menu_language">Idioma: %s</string>
+    <string name="menu_notifications">Permitir notificaciones</string>
+    <string name="menu_about">Acerca de</string>
+    <string name="theme_title">Tema</string>
+    <string name="theme_system">Seguir al sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="lang_title">Idioma</string>
+    <string name="lang_system">Sistema</string>
+    <string name="lang_english">English</string>
+    <string name="lang_spanish">Español</string>
+
+    <!-- Acerca de -->
+    <string name="about_msg">Apunta la fecha en que cambiaste algo y cuenta el tiempo que lleva en días, horas y minutos.\n\nCada seguimiento puede avisarte cuando llegue a los días que elijas. El aviso sale en este móvil, sin internet.\n\nEl XML sirve para llevarte todos los seguimientos a otro móvil.\n\nLos datos no salen de este teléfono.</string>
+
+    <!-- Avisos breves y diálogo de importación -->
+    <string name="toast_save_failed">No se han podido guardar los cambios</string>
+    <string name="toast_nothing_export">No hay nada que exportar</string>
+    <string name="toast_no_save_picker">Este móvil no tiene un selector para guardar archivos</string>
+    <string name="toast_no_open_picker">Este móvil no tiene un selector de archivos</string>
+    <string name="toast_write_failed">No se ha podido escribir el archivo</string>
+    <string name="toast_open_failed">No se ha podido abrir el archivo</string>
+    <string name="toast_read_failed">No se ha podido leer el archivo</string>
+    <string name="toast_lang_failed">No se ha podido cambiar el idioma</string>
+    <string name="err_xml_invalido">El archivo no es un XML válido.</string>
+    <string name="err_xml_vacio">El archivo XML está vacío.</string>
+    <string name="err_xml_sin_items">El archivo no contiene ningún seguimiento.</string>
+    <string name="import_question">¿Cómo quieres importarlos?</string>
+    <string name="import_replace">Reemplazar todo</string>
+    <string name="import_add">Añadir</string>
+    <string name="toast_settings_path">Abre Ajustes &gt; Aplicaciones &gt; %s &gt; Notificaciones</string>
+    <string name="toast_alerts_on">Avisos activados</string>
+    <string name="toast_alerts_denied">Sin permiso de notificaciones el aviso no puede aparecer. Puedes activarlo en Ajustes.</string>
+
+    <!-- Línea de aviso de la tarjeta -->
+    <string name="ya_ha_llegado">ya ha llegado</string>
+    <string name="avisado_el"> · avisado el %s</string>
+    <string name="sin_permiso"> · falta el permiso de notificaciones</string>
+
+    <!-- Plurales -->
+    <plurals name="dias">
+        <item quantity="one">%d día</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+    <plurals name="faltan">
+        <item quantity="one">falta %d día</item>
+        <item quantity="other">faltan %d días</item>
+    </plurals>
+    <plurals name="aviso_linea">
+        <item quantity="one">Aviso al día</item>
+        <item quantity="other">Aviso a los %d días</item>
+    </plurals>
+    <plurals name="aviso_cuerpo">
+        <item quantity="one">Ha llegado al día que pusiste.</item>
+        <item quantity="other">Ha llegado a los %d días que pusiste.</item>
+    </plurals>
+    <plurals name="aviso_cuerpo_tarde">
+        <item quantity="one">%s (con %d día de retraso)</item>
+        <item quantity="other">%s (con %d días de retraso)</item>
+    </plurals>
+    <plurals name="exportados">
+        <item quantity="one">Exportado %d seguimiento</item>
+        <item quantity="other">Exportados %d seguimientos</item>
+    </plurals>
+    <plurals name="importados">
+        <item quantity="one">Importado %d seguimiento</item>
+        <item quantity="other">Importados %d seguimientos</item>
+    </plurals>
+    <plurals name="anadidos">
+        <item quantity="one">Añadido %d seguimiento</item>
+        <item quantity="other">Añadidos %d seguimientos</item>
+    </plurals>
+    <plurals name="encontrados">
+        <item quantity="one">1 seguimiento encontrado</item>
+        <item quantity="other">%d seguimientos encontrados</item>
+    </plurals>
+</resources>

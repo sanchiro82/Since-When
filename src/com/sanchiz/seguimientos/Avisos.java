@@ -160,28 +160,24 @@ public final class Avisos {
         return v;
     }
 
-    /** «1 dia» / «90 dias». */
-    public static String etiquetaDias(long dias) {
-        return dias == 1L ? "1 día" : dias + " días";
-    }
-
-    /** Texto de la notificacion. retrasoMs es cuanto ha pasado desde el vencimiento. */
-    public static String cuerpoAviso(int dias, long retrasoMs) {
-        String cuando = dias == 1 ? "al día" : "a los " + etiquetaDias(dias);
-        if (retrasoMs >= DIA_MS) {
-            long tarde = retrasoMs / DIA_MS;
-            return "Llegó " + cuando + " que pusiste hace " + etiquetaDias(tarde) + ".";
+    /**
+     * Cuantos dias faltan para el vencimiento, redondeando hacia arriba (un minuto de mas ya
+     * cuenta como un dia mas). -1 si no hay vencimiento valido o ya ha llegado.
+     * El texto lo pone la app en su idioma (ver Textos).
+     */
+    public static long diasQueFaltan(long ahoraMs, long venceMs) {
+        if (venceMs <= 0L) {
+            return -1L;
         }
-        return "Ha llegado " + cuando + " que pusiste.";
-    }
-
-    /** Linea de la tarjeta: «faltan 12 días» / «falta 1 día» / «ya ha llegado». */
-    public static String faltanTexto(long ahoraMs, long venceMs) {
         long diff = venceMs - ahoraMs;
         if (diff <= 0L) {
-            return "ya ha llegado";
+            return -1L;
         }
-        long dias = (diff + DIA_MS - 1L) / DIA_MS;
-        return (dias == 1L ? "falta " : "faltan ") + etiquetaDias(dias);
+        return (diff + DIA_MS - 1L) / DIA_MS;
+    }
+
+    /** Dias completos de retraso desde el vencimiento. 0 si se avisa a tiempo. */
+    public static long retrasoDias(long retrasoMs) {
+        return retrasoMs <= 0L ? 0L : retrasoMs / DIA_MS;
     }
 }

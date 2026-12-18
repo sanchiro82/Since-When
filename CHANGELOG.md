@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.3 — 18 de diciembre de 2026
+
+- **Inglés y español.** El inglés pasa a ser el idioma base: un móvil en cualquier idioma que no sea
+  español abre la app en inglés, y el móvil en español la abre en español. Se traduce todo: la
+  pantalla, el nombre del lanzador («Since?» / «¿Desde?»), la cabecera («Since When?» / «¿Desde
+  cuándo?»), los avisos, la pantalla «Acerca de» y los mensajes del XML.
+- **Selector de idioma dentro de la app**, en Android 13 o superior: menú → Idioma, con Sistema,
+  English y Español. El cambio se ve al momento y se recuerda.
+- El formato y el nombre del archivo XML no cambian: lo exportado antes se importa igual.
+
 ## 1.0.1 — 16 de diciembre de 2026
 
 - El texto de ayuda del campo de nombre ya no se corta: ahora dice «Nombre (por ejemplo, cepillo)».

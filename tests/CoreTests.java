@@ -86,14 +86,14 @@ public class CoreTests {
         try {
             TrackerXml.fromXml(new ByteArrayInputStream("esto no es xml".getBytes("UTF-8")));
             check("xml invalido lanza error", "excepcion", "sin excepcion");
-        } catch (IOException e) {
-            check("xml invalido lanza error", "El archivo no es un XML válido.", e.getMessage());
+        } catch (TrackerXml.Error e) {
+            check("xml invalido lanza error", Integer.valueOf(TrackerXml.ERR_XML), Integer.valueOf(e.codigo));
         }
         try {
             TrackerXml.fromXml(new ByteArrayInputStream("<seguimientos><x/></seguimientos>".getBytes("UTF-8")));
             check("xml sin seguimientos lanza error", "excepcion", "sin excepcion");
-        } catch (IOException e) {
-            check("xml sin seguimientos lanza error", "El archivo no contiene ningún seguimiento.", e.getMessage());
+        } catch (TrackerXml.Error e) {
+            check("xml sin seguimientos lanza error", Integer.valueOf(TrackerXml.ERR_SIN_ITEMS), Integer.valueOf(e.codigo));
         }
 
         System.out.println();
@@ -160,8 +160,10 @@ public class CoreTests {
         checkTrue("sistema en claro: claro", !ModoTema.oscuro(ModoTema.SISTEMA, false));
         checkTrue("claro elegido manda sobre un sistema oscuro", !ModoTema.oscuro(ModoTema.CLARO, true));
         checkTrue("oscuro elegido manda sobre un sistema claro", ModoTema.oscuro(ModoTema.OSCURO, false));
+        String[] etiquetas = new String[] {"Seguir al sistema", "Claro", "Oscuro"};
         check("las tres etiquetas", "Seguir al sistema / Claro / Oscuro",
-                ModoTema.etiqueta(ModoTema.SISTEMA) + " / " + ModoTema.etiqueta(ModoTema.CLARO) + " / " + ModoTema.etiqueta(ModoTema.OSCURO));
+                ModoTema.etiqueta(ModoTema.SISTEMA, etiquetas) + " / " + ModoTema.etiqueta(ModoTema.CLARO, etiquetas)
+                        + " / " + ModoTema.etiqueta(ModoTema.OSCURO, etiquetas));
         check("un modo guardado raro vuelve a sistema", Integer.valueOf(ModoTema.SISTEMA), Integer.valueOf(ModoTema.normaliza(7)));
         check("el modo claro es el 1 y el oscuro el 2 (orden del dialogo)", "1/2", ModoTema.CLARO + "/" + ModoTema.OSCURO);
 

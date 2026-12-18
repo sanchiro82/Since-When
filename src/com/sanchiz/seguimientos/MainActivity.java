@@ -3,6 +3,7 @@ package com.sanchiz.seguimientos;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
+import android.app.LocaleManager;
 import android.app.TimePickerDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -16,6 +17,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
 import android.os.Bundle;
+import android.os.LocaleList;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputType;
@@ -60,7 +62,8 @@ public class MainActivity extends Activity {
     /** Colores del tema que toca (claro u oscuro). Se resuelve en onCreate. */
     private Paleta p;
 
-    private final Locale es = new Locale("es", "ES");
+    /** Idioma de las fechas y los números: el que tenga la app puesta en ese momento. */
+    private Locale loc = Locale.getDefault();
 
     private TrackerStore store;
     private final List<Tracker> trackers = new ArrayList<Tracker>();
@@ -94,6 +97,7 @@ public class MainActivity extends Activity {
         Tema.aplicar(this);
         super.onCreate(savedInstanceState);
         p = Paleta.de(this);
+        loc = getResources().getConfiguration().getLocales().get(0);
         aplicarBarras();
         store = new TrackerStore(getFilesDir());
         trackers.addAll(store.load());
@@ -163,7 +167,7 @@ public class MainActivity extends Activity {
         menu.setImageResource(R.drawable.ic_more);
         menu.setImageTintList(ColorStateList.valueOf(p.texto));
         menu.setScaleType(ImageView.ScaleType.CENTER);
-        menu.setContentDescription("Más opciones");
+        menu.setContentDescription(getString(R.string.cd_more));
         menu.setClickable(true);
         menu.setFocusable(true);
         menu.setOnClickListener(new View.OnClickListener() {
@@ -176,7 +180,7 @@ public class MainActivity extends Activity {
         header.addView(menu, menuLp);
 
         TextView add = circleButton("+");
-        add.setContentDescription("Nuevo seguimiento");
+        add.setContentDescription(getString(R.string.cd_add));
         add.setTextColor(p.sobreAcento);
         add.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26);
         GradientDrawable addBg = new GradientDrawable();
@@ -193,7 +197,7 @@ public class MainActivity extends Activity {
         root.addView(header);
 
         TextView subtitle = new TextView(this);
-        subtitle.setText("Cuánto tiempo lleva cada cosa desde que la cambiaste");
+        subtitle.setText(getString(R.string.subtitle));
         subtitle.setTextColor(p.apagado);
         subtitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -207,7 +211,7 @@ public class MainActivity extends Activity {
         root.addView(listContainer, listLp);
 
         emptyView = new TextView(this);
-        emptyView.setText("Todavía no hay seguimientos.\n\nPulsa + para añadir el primero: ponle un nombre y elige si empieza ahora o en una fecha anterior.");
+        emptyView.setText(getString(R.string.empty));
         emptyView.setTextColor(p.apagado);
         emptyView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         emptyView.setLineSpacing(dp(4), 1f);
@@ -216,7 +220,7 @@ public class MainActivity extends Activity {
         listContainer.addView(emptyView, emptyLp);
 
         TextView footer = new TextView(this);
-        footer.setText("Los datos se guardan solo en este móvil. Exporta a XML para pasarlos a otro teléfono.");
+        footer.setText(getString(R.string.footer));
         footer.setTextColor(p.tenue);
         footer.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         footer.setLineSpacing(dp(2), 1f);
@@ -294,7 +298,7 @@ public class MainActivity extends Activity {
         card.addView(name);
 
         TextView since = new TextView(this);
-        since.setText("Desde " + describeStart(t.startedAtMs, false));
+        since.setText(getString(R.string.since_prefix, describeStart(t.startedAtMs, false)));
         since.setTextColor(p.apagado);
         since.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         LinearLayout.LayoutParams sinceLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -302,7 +306,7 @@ public class MainActivity extends Activity {
         card.addView(since, sinceLp);
 
         TextView label = new TextView(this);
-        label.setText("Lleva");
+        label.setText(getString(R.string.label_elapsed));
         label.setTextColor(p.apagado);
         label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -310,7 +314,7 @@ public class MainActivity extends Activity {
         card.addView(label, labelLp);
 
         TextView elapsed = new TextView(this);
-        elapsed.setText(Elapsed.format(now - t.startedAtMs));
+        elapsed.setText(Textos.elapsed(this, now - t.startedAtMs));
         elapsed.setTextColor(p.acento);
         elapsed.setTextSize(TypedValue.COMPLEX_UNIT_SP, 30);
         elapsed.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
@@ -338,20 +342,20 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         barLp.topMargin = dp(8);
 
-        TextView edit = flatButton("Editar");
+        TextView edit = flatButton(getString(R.string.btn_edit));
         edit.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 showTrackerDialog(t);
             }
         });
-        TextView reset = flatButton("Reiniciar");
+        TextView reset = flatButton(getString(R.string.btn_reset));
         reset.setTextColor(p.acento);
         reset.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 confirmReset(t);
             }
         });
-        TextView del = flatButton("Borrar");
+        TextView del = flatButton(getString(R.string.btn_delete));
         del.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 confirmDelete(t);
@@ -373,7 +377,7 @@ public class MainActivity extends Activity {
         for (int i = 0; i < rows.size(); i++) {
             Row r = rows.get(i);
             long d = now - r.tracker.startedAtMs;
-            r.elapsed.setText(Elapsed.format(d));
+            r.elapsed.setText(Textos.elapsed(this, d));
             r.total.setText(totalHoursLabel(d));
         }
     }
@@ -381,9 +385,9 @@ public class MainActivity extends Activity {
     private String totalHoursLabel(long ms) {
         long h = Elapsed.totalHours(ms);
         if (h < 1L) {
-            return "menos de 1 h en total";
+            return getString(R.string.total_less_1h);
         }
-        return String.format(es, "%,d h en total", Long.valueOf(h));
+        return getString(R.string.total_h, String.format(loc, "%,d", Long.valueOf(h)));
     }
 
     // ------------------------------------------------------------------ textos
@@ -394,18 +398,18 @@ public class MainActivity extends Activity {
         d.setTimeInMillis(ms);
         boolean sameDay = d.get(Calendar.YEAR) == now.get(Calendar.YEAR)
                 && d.get(Calendar.DAY_OF_YEAR) == now.get(Calendar.DAY_OF_YEAR);
-        SimpleDateFormat hm = new SimpleDateFormat("HH:mm", es);
-        SimpleDateFormat full = new SimpleDateFormat("d MMM yyyy, HH:mm", es);
+        SimpleDateFormat hm = new SimpleDateFormat(getString(R.string.date_short), loc);
+        SimpleDateFormat full = new SimpleDateFormat(getString(R.string.date_full_pattern), loc);
         if (relative && sameDay && Math.abs(System.currentTimeMillis() - ms) < 120000L) {
-            return "ahora (" + hm.format(new Date(ms)) + ")";
+            return getString(R.string.time_now, hm.format(new Date(ms)));
         }
         if (sameDay) {
-            return "hoy, " + hm.format(new Date(ms));
+            return getString(R.string.time_today, hm.format(new Date(ms)));
         }
         Calendar y = Calendar.getInstance();
         y.add(Calendar.DAY_OF_YEAR, -1);
         if (d.get(Calendar.YEAR) == y.get(Calendar.YEAR) && d.get(Calendar.DAY_OF_YEAR) == y.get(Calendar.DAY_OF_YEAR)) {
-            return "ayer, " + hm.format(new Date(ms));
+            return getString(R.string.time_yesterday, hm.format(new Date(ms)));
         }
         return full.format(new Date(ms));
     }
@@ -420,7 +424,7 @@ public class MainActivity extends Activity {
         content.setPadding(dp(24), dp(8), dp(24), 0);
 
         final EditText nameIn = new EditText(this);
-        nameIn.setHint("Nombre (por ejemplo, cepillo)");
+        nameIn.setHint(getString(R.string.dlg_name_hint));
         nameIn.setSingleLine(true);
         nameIn.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         nameIn.setTextColor(p.texto);
@@ -432,7 +436,7 @@ public class MainActivity extends Activity {
         content.addView(nameIn);
 
         TextView startLabel = new TextView(this);
-        startLabel.setText("Inicio");
+        startLabel.setText(getString(R.string.dlg_start_label));
         startLabel.setTextColor(p.apagado);
         startLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         LinearLayout.LayoutParams slLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -447,7 +451,7 @@ public class MainActivity extends Activity {
         svLp.topMargin = dp(4);
         content.addView(startValue, svLp);
 
-        TextView change = flatButton("Cambiar fecha");
+        TextView change = flatButton(getString(R.string.dlg_change_date));
         change.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 pickDateTime(start, startValue);
@@ -458,7 +462,7 @@ public class MainActivity extends Activity {
         content.addView(change, chLp);
 
         TextView avisoLabel = new TextView(this);
-        avisoLabel.setText("Aviso (opcional)");
+        avisoLabel.setText(getString(R.string.dlg_aviso_label));
         avisoLabel.setTextColor(p.apagado);
         avisoLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         LinearLayout.LayoutParams alLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -466,7 +470,7 @@ public class MainActivity extends Activity {
         content.addView(avisoLabel, alLp);
 
         final EditText avisoIn = new EditText(this);
-        avisoIn.setHint("Sin aviso");
+        avisoIn.setHint(getString(R.string.dlg_aviso_hint));
         avisoIn.setSingleLine(true);
         avisoIn.setInputType(InputType.TYPE_CLASS_NUMBER);
         avisoIn.setTextColor(p.texto);
@@ -477,16 +481,16 @@ public class MainActivity extends Activity {
         content.addView(avisoIn);
 
         TextView avisoHelp = new TextView(this);
-        avisoHelp.setText("Días desde el inicio para que te avise. Déjalo vacío para no avisar.");
+        avisoHelp.setText(getString(R.string.dlg_aviso_help));
         avisoHelp.setTextColor(p.pista);
         avisoHelp.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         content.addView(avisoHelp);
 
         final AlertDialog dlg = new AlertDialog.Builder(this)
-                .setTitle(existing == null ? "Nuevo seguimiento" : "Editar seguimiento")
+                .setTitle(existing == null ? R.string.dlg_title_new : R.string.dlg_title_edit)
                 .setView(content)
-                .setPositiveButton(existing == null ? "Empezar" : "Guardar", null)
-                .setNegativeButton("Cancelar", null)
+                .setPositiveButton(existing == null ? R.string.dlg_btn_start : R.string.dlg_btn_save, null)
+                .setNegativeButton(R.string.btn_cancel, null)
                 .create();
 
         dlg.setOnShowListener(new DialogInterface.OnShowListener() {
@@ -495,12 +499,12 @@ public class MainActivity extends Activity {
                     public void onClick(View v) {
                         String name = nameIn.getText().toString().trim();
                         if (name.length() == 0) {
-                            nameIn.setError("Pon un nombre");
+                            nameIn.setError(getString(R.string.err_name));
                             return;
                         }
                         int dias = Avisos.parseDias(avisoIn.getText().toString());
                         if (dias < 0) {
-                            avisoIn.setError("Pon un número de días entre 1 y 3650, o déjalo vacío");
+                            avisoIn.setError(getString(R.string.err_dias));
                             return;
                         }
                         if (existing == null) {
@@ -544,20 +548,20 @@ public class MainActivity extends Activity {
                         label.setText(describeStart(start[0], true));
                     }
                 }, base.get(Calendar.HOUR_OF_DAY), base.get(Calendar.MINUTE), true);
-                tp.setTitle("Hora de inicio");
+                tp.setTitle(R.string.dlg_time_title);
                 tp.show();
             }
         }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH));
-        dp.setTitle("Fecha de inicio");
+        dp.setTitle(R.string.dlg_date_title);
         dp.getDatePicker().setMaxDate(System.currentTimeMillis() + 60000L);
         dp.show();
     }
 
     private void confirmReset(final Tracker t) {
         new AlertDialog.Builder(this)
-                .setTitle("Reiniciar «" + t.name + "»")
-                .setMessage("El contador vuelve a empezar ahora. La fecha de inicio anterior se pierde. El aviso, si lo tiene, también cuenta de nuevo desde ahora.")
-                .setPositiveButton("Reiniciar", new DialogInterface.OnClickListener() {
+                .setTitle(getString(R.string.reset_title, t.name))
+                .setMessage(R.string.reset_msg)
+                .setPositiveButton(R.string.btn_reset, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int which) {
                         t.startedAtMs = System.currentTimeMillis();
                         Avisos.reiniciarAviso(t);
@@ -565,7 +569,7 @@ public class MainActivity extends Activity {
                         persist();
                         renderList();
                         revisarAvisos();
-                        toast("«" + t.name + "» reiniciado");
+                        toast(getString(R.string.reset_toast, t.name));
                     }
                 })
                 .setNegativeButton("Cancelar", null)
@@ -574,9 +578,9 @@ public class MainActivity extends Activity {
 
     private void confirmDelete(final Tracker t) {
         new AlertDialog.Builder(this)
-                .setTitle("Borrar «" + t.name + "»")
-                .setMessage("Se quita de la lista. No se puede deshacer.")
-                .setPositiveButton("Borrar", new DialogInterface.OnClickListener() {
+                .setTitle(getString(R.string.delete_title, t.name))
+                .setMessage(R.string.delete_msg)
+                .setPositiveButton(R.string.btn_delete, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int which) {
                         trackers.remove(t);
                         Notificaciones.cancelar(MainActivity.this, t);
@@ -589,23 +593,45 @@ public class MainActivity extends Activity {
                 .show();
     }
 
+    /**
+     * Menú. Las opciones se montan como parejas etiqueta/acción para que el orden no dependa de
+     * cuáles salgan: el idioma solo aparece de Android 13 en adelante y el permiso solo si falta.
+     */
     private void showMenu() {
         final boolean pedirPermiso = !Notificaciones.permitido(this);
-        String[] opciones = pedirPermiso
-                ? new String[] {"Exportar a XML", "Importar desde XML",
-                        "Tema: " + Tema.etiqueta(Tema.leer(this)), "Permitir notificaciones", "Acerca de"}
-                : new String[] {"Exportar a XML", "Importar desde XML",
-                        "Tema: " + Tema.etiqueta(Tema.leer(this)), "Acerca de"};
+        final List<String> etiquetas = new ArrayList<String>();
+        final List<Integer> acciones = new ArrayList<Integer>();
+
+        etiquetas.add(getString(R.string.menu_export));
+        acciones.add(Integer.valueOf(0));
+        etiquetas.add(getString(R.string.menu_import));
+        acciones.add(Integer.valueOf(1));
+        etiquetas.add(getString(R.string.menu_theme, Tema.etiqueta(this, Tema.leer(this))));
+        acciones.add(Integer.valueOf(2));
+        if (idiomaDisponible()) {
+            etiquetas.add(getString(R.string.menu_language, idiomaEtiqueta()));
+            acciones.add(Integer.valueOf(3));
+        }
+        if (pedirPermiso) {
+            etiquetas.add(getString(R.string.menu_notifications));
+            acciones.add(Integer.valueOf(4));
+        }
+        etiquetas.add(getString(R.string.menu_about));
+        acciones.add(Integer.valueOf(5));
+
         new AlertDialog.Builder(this)
-                .setItems(opciones, new DialogInterface.OnClickListener() {
+                .setItems(etiquetas.toArray(new String[etiquetas.size()]), new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int which) {
-                        if (which == 0) {
+                        int accion = acciones.get(which).intValue();
+                        if (accion == 0) {
                             startExport();
-                        } else if (which == 1) {
+                        } else if (accion == 1) {
                             startImport();
-                        } else if (which == 2) {
+                        } else if (accion == 2) {
                             showThemeDialog();
-                        } else if (pedirPermiso && which == 3) {
+                        } else if (accion == 3) {
+                            showLanguageDialog();
+                        } else if (accion == 4) {
                             pedirPermisoNotificaciones();
                         } else {
                             showAbout();
@@ -615,12 +641,89 @@ public class MainActivity extends Activity {
                 .show();
     }
 
+    /** El selector de idioma de la app existe a partir de Android 13. */
+    private boolean idiomaDisponible() {
+        return Build.VERSION.SDK_INT >= 33;
+    }
+
+    /** 0 sistema, 1 inglés, 2 español: lo que Android tenga guardado para esta app. */
+    private int idiomaActual() {
+        if (Build.VERSION.SDK_INT < 33) {
+            return 0;
+        }
+        LocaleManager lm = getSystemService(LocaleManager.class);
+        LocaleList lista = lm == null ? null : lm.getApplicationLocales();
+        String etiqueta = lista == null || lista.isEmpty() ? "" : lista.toLanguageTags().toLowerCase(Locale.ROOT);
+        if (etiqueta.startsWith("es")) {
+            return 2;
+        }
+        if (etiqueta.startsWith("en")) {
+            return 1;
+        }
+        return 0;
+    }
+
+    /** Nombre del idioma elegido, para el menú. */
+    private String idiomaEtiqueta() {
+        int actual = idiomaActual();
+        if (actual == 1) {
+            return getString(R.string.lang_english);
+        }
+        if (actual == 2) {
+            return getString(R.string.lang_spanish);
+        }
+        return getString(R.string.lang_system);
+    }
+
+    /** Sistema, inglés o español. Lo guarda Android para la app y la pantalla se vuelve a crear. */
+    private void showLanguageDialog() {
+        final String[] opciones = new String[] {
+                getString(R.string.lang_system), getString(R.string.lang_english), getString(R.string.lang_spanish)};
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.lang_title)
+                .setSingleChoiceItems(opciones, idiomaActual(), new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int which) {
+                        d.dismiss();
+                        if (which == idiomaActual()) {
+                            return;
+                        }
+                        aplicarIdioma(which);
+                    }
+                })
+                .setNegativeButton(R.string.btn_cancel, null)
+                .show();
+    }
+
+    private void aplicarIdioma(int which) {
+        if (Build.VERSION.SDK_INT < 33) {
+            return;
+        }
+        LocaleManager lm = getSystemService(LocaleManager.class);
+        if (lm == null) {
+            return;
+        }
+        LocaleList lista = LocaleList.getEmptyLocaleList();
+        if (which == 1) {
+            lista = LocaleList.forLanguageTags("en");
+        } else if (which == 2) {
+            lista = LocaleList.forLanguageTags("es");
+        }
+        try {
+            lm.setApplicationLocales(lista);
+            recreate();
+        } catch (RuntimeException e) {
+            // Si Android no acepta el cambio, se queda como estaba y se dice, en vez de fingir.
+            toast(getString(R.string.toast_lang_failed));
+        }
+    }
+
     /** Claro, oscuro o seguir al sistema. Se guarda y la pantalla se vuelve a crear. */
     private void showThemeDialog() {
         final int actual = Tema.leer(this);
-        final String[] opciones = new String[] {"Seguir al sistema", "Claro", "Oscuro"};
+        final String[] opciones = new String[] {
+                getString(R.string.theme_system), getString(R.string.theme_light), getString(R.string.theme_dark)};
         new AlertDialog.Builder(this)
-                .setTitle("Tema")
+                .setTitle(R.string.theme_title)
                 .setSingleChoiceItems(opciones, actual, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int which) {
                         d.dismiss();
@@ -638,11 +741,8 @@ public class MainActivity extends Activity {
     private void showAbout() {
         new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.app_titulo) + " " + versionName())
-                .setMessage("Apunta la fecha en que cambiaste algo y cuenta el tiempo que lleva en días, horas y minutos.\n\n"
-                        + "Cada seguimiento puede avisarte cuando llegue a los días que elijas. El aviso sale en este móvil, sin internet.\n\n"
-                        + "El XML sirve para llevarte todos los seguimientos a otro móvil.\n\n"
-                        + "Los datos no salen de este teléfono.")
-                .setPositiveButton("Cerrar", null)
+                .setMessage(R.string.about_msg)
+                .setPositiveButton(R.string.btn_close, null)
                 .show();
     }
 
@@ -759,13 +859,13 @@ public class MainActivity extends Activity {
             }
             store.save(trackers);
         } catch (IOException e) {
-            toast("No se han podido guardar los cambios");
+            toast(getString(R.string.toast_save_failed));
         }
     }
 
     private void startExport() {
         if (trackers.isEmpty()) {
-            toast("No hay nada que exportar");
+            toast(getString(R.string.toast_nothing_export));
             return;
         }
         Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
@@ -776,7 +876,7 @@ public class MainActivity extends Activity {
         try {
             startActivityForResult(i, REQ_EXPORT);
         } catch (Exception e) {
-            toast("Este móvil no tiene un selector para guardar archivos");
+            toast(getString(R.string.toast_no_save_picker));
         }
     }
 
@@ -788,7 +888,7 @@ public class MainActivity extends Activity {
         try {
             startActivityForResult(i, REQ_IMPORT);
         } catch (Exception e) {
-            toast("Este móvil no tiene un selector de archivos");
+            toast(getString(R.string.toast_no_open_picker));
         }
     }
 
@@ -819,9 +919,9 @@ public class MainActivity extends Activity {
             os.write(xml.getBytes("UTF-8"));
             os.flush();
             os.close();
-            toast("Exportados " + trackers.size() + (trackers.size() == 1 ? " seguimiento" : " seguimientos"));
+            toast(getResources().getQuantityString(R.plurals.exportados, trackers.size(), trackers.size()));
         } catch (Exception e) {
-            toast("No se ha podido escribir el archivo");
+            toast(getString(R.string.toast_write_failed));
         }
     }
 
@@ -830,7 +930,7 @@ public class MainActivity extends Activity {
         try {
             InputStream is = getContentResolver().openInputStream(uri);
             if (is == null) {
-                toast("No se ha podido abrir el archivo");
+                toast(getString(R.string.toast_open_failed));
                 return;
             }
             ByteArrayOutputStream bo = new ByteArrayOutputStream();
@@ -841,16 +941,18 @@ public class MainActivity extends Activity {
             }
             is.close();
             incoming = TrackerXml.fromXml(new ByteArrayInputStream(bo.toByteArray()));
+        } catch (TrackerXml.Error e) {
+            toast(getString(mensajeError(e.codigo)));
+            return;
         } catch (Exception e) {
-            String msg = e.getMessage() == null ? "No se ha podido leer el archivo" : e.getMessage();
-            toast(msg);
+            toast(getString(R.string.toast_read_failed));
             return;
         }
 
         new AlertDialog.Builder(this)
-                .setTitle(incoming.size() == 1 ? "1 seguimiento encontrado" : incoming.size() + " seguimientos encontrados")
-                .setMessage("¿Cómo quieres importarlos?")
-                .setPositiveButton("Reemplazar todo", new DialogInterface.OnClickListener() {
+                .setTitle(getResources().getQuantityString(R.plurals.encontrados, incoming.size(), incoming.size()))
+                .setMessage(R.string.import_question)
+                .setPositiveButton(R.string.import_replace, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int which) {
                         trackers.clear();
                         for (int i = 0; i < incoming.size(); i++) {
@@ -860,10 +962,10 @@ public class MainActivity extends Activity {
                         persist();
                         renderList();
                         revisarAvisos();
-                        toast("Importados " + incoming.size() + (incoming.size() == 1 ? " seguimiento" : " seguimientos"));
+                        toast(getResources().getQuantityString(R.plurals.importados, incoming.size(), incoming.size()));
                     }
                 })
-                .setNeutralButton("Añadir", new DialogInterface.OnClickListener() {
+                .setNeutralButton(R.string.import_add, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int which) {
                         int added = 0;
                         for (int i = 0; i < incoming.size(); i++) {
@@ -884,7 +986,7 @@ public class MainActivity extends Activity {
                         persist();
                         renderList();
                         revisarAvisos();
-                        toast("Añadidos " + added + (added == 1 ? " seguimiento" : " seguimientos"));
+                        toast(getResources().getQuantityString(R.plurals.anadidos, added, added));
                     }
                 })
                 .setNegativeButton("Cancelar", null)
@@ -924,7 +1026,7 @@ public class MainActivity extends Activity {
             i.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
             startActivity(i);
         } catch (Exception e) {
-            toast("Abre Ajustes > Aplicaciones > " + getString(R.string.app_titulo) + " > Notificaciones");
+            toast(getString(R.string.toast_settings_path, getString(R.string.app_titulo)));
         }
     }
 
@@ -935,30 +1037,28 @@ public class MainActivity extends Activity {
             return;
         }
         if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            toast("Avisos activados");
+            toast(getString(R.string.toast_alerts_on));
             revisarAvisos();
         } else {
-            toast("Sin permiso de notificaciones el aviso no puede aparecer. Puedes activarlo en Ajustes.");
+            toast(getString(R.string.toast_alerts_denied));
         }
         renderList();
     }
 
     /** Linea de aviso de la tarjeta, o null si el seguimiento no tiene aviso. */
     private String avisoLinea(Tracker t, long now) {
-        if (!Avisos.tieneAviso(t)) {
-            return null;
+        return Textos.avisoLinea(this, t, now);
+    }
+
+    /** Recurso del error de lectura del XML, en el idioma de la app. */
+    private int mensajeError(int codigo) {
+        if (codigo == TrackerXml.ERR_XML) {
+            return R.string.err_xml_invalido;
         }
-        String base = "Aviso a los " + Avisos.etiquetaDias(t.avisoDias);
-        if (t.avisoHechoMs > 0L) {
-            SimpleDateFormat f = new SimpleDateFormat("d MMM yyyy", es);
-            return base + " · avisado el " + f.format(new Date(t.avisoHechoMs));
+        if (codigo == TrackerXml.ERR_VACIO) {
+            return R.string.err_xml_vacio;
         }
-        long vence = Avisos.venceMs(t.startedAtMs, t.avisoDias);
-        String cola = Avisos.faltanTexto(now, vence);
-        if (!Notificaciones.permitido(this)) {
-            cola = cola + " · falta el permiso de notificaciones";
-        }
-        return base + " · " + cola;
+        return R.string.err_xml_sin_items;
     }
 
     /**
