@@ -12,7 +12,7 @@ a product: it has no roadmap, no support and no analytics.
 
 The list and the menu:
 
-<img src="docs/capturas/lista-claro.png" width="240" alt="List"> <img src="docs/capturas/menu.png" width="240" alt="Menu">
+<img src="docs/capturas/list.png" width="240" alt="List"> <img src="docs/capturas/menu.png" width="240" alt="Menu">
 
 ## What it does
 
