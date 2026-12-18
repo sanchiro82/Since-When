@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- English is the base language: any phone that is not in Spanish opens the app in English. -->
 <resources>
-    <!-- Launcher label under the icon (short on purpose: the full name gets cut). -->
-    <string name="app_name">Since?</string>
+    <!-- Launcher label under the icon. One name in every language: the app is called like this
+         everywhere, like the rest of its name. Short on purpose: the full name gets cut. -->
+    <string name="app_name" translatable="false">Since?</string>
     <!-- Title inside the app: the full name. -->
     <string name="app_titulo">Since When?</string>
     <string name="canal_avisos">Tracker alerts</string>
