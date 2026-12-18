@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Traducción al español. El inglés es el idioma base. -->
 <resources>
-    <!-- Etiqueta debajo del icono en el lanzador (decision de Javier, 14 dic 2026). -->
-    <string name="app_name">¿Desde?</string>
+    <!-- El nombre del lanzador no se traduce: es «Since?» en los dos idiomas (ver values/strings.xml). -->
     <!-- Titulo dentro de la app: se queda el nombre completo. -->
     <string name="app_titulo">¿Desde cuándo?</string>
     <string name="canal_avisos">Avisos de seguimientos</string>
