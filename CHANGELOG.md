@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.4.1 — 18 de diciembre de 2026
+
+- **Arreglo del selector de idioma.** Al elegir English en el menú, la pantalla se quedaba en el
+  idioma anterior menos el contador, que se escribe al vuelo. Ahora la pantalla se vuelve a montar
+  en cuanto los recursos están en el idioma elegido, sin depender de que Android vuelva a crear la
+  actividad.
+
 ## 1.4 — 18 de diciembre de 2026
 
 - El fichero XML exportado se llama ya `since-when-AAAA-MM-DD.xml`, como la app en inglés. El
