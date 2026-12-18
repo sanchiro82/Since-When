@@ -10,13 +10,9 @@ ni soporte, ni analíticas.
 
 ## Capturas
 
-La lista, en tema claro y en tema oscuro:
+La lista y el menú:
 
-<img src="docs/capturas/lista-claro.png" width="240" alt="Lista en tema claro"> <img src="docs/capturas/lista-oscuro.png" width="240" alt="Lista en tema oscuro">
-
-El menú y el alta de un seguimiento:
-
-<img src="docs/capturas/menu.png" width="240" alt="Menú"> <img src="docs/capturas/nuevo-seguimiento.png" width="240" alt="Nuevo seguimiento">
+<img src="docs/capturas/lista-claro.png" width="240" alt="Lista"> <img src="docs/capturas/menu.png" width="240" alt="Menú">
 
 ## Qué hace
 
