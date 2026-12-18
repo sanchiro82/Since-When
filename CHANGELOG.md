@@ -1,17 +1,17 @@
 # Cambios
 
-## 1.4.1 — 18 de diciembre de 2026
-
-- **Arreglo del selector de idioma.** Al elegir English en el menú, la pantalla se quedaba en el
-  idioma anterior menos el contador, que se escribe al vuelo. Ahora la pantalla se vuelve a montar
-  en cuanto los recursos están en el idioma elegido, sin depender de que Android vuelva a crear la
-  actividad.
-
 ## 1.4 — 18 de diciembre de 2026
 
-- El fichero XML exportado se llama ya `since-when-AAAA-MM-DD.xml`, como la app en inglés. El
-  contenido y el formato no cambian, y lo exportado antes se importa igual: la importación no mira
-  el nombre del fichero.
+- **El XML exportado se llama `since-when-AAAA-MM-DD.xml`**, como la app en inglés. El contenido y
+  el formato no cambian, y lo exportado antes se importa igual: la importación no mira el nombre del
+  fichero.
+- **El nombre bajo el icono es «Since?» siempre**, en español y en inglés, como el resto del nombre
+  de la app. La cabecera dentro de la app sigue bilingüe («Since When?» / «¿Desde cuándo?»), y el
+  aviso que manda a los ajustes de notificaciones nombra la app como la ve el móvil.
+- **Arreglo del selector de idioma.** Al elegir English en el menú, la pantalla se quedaba en el
+  idioma anterior menos el contador, que se escribe al vuelo. Ahora la pantalla se vuelve a montar en
+  cuanto el idioma nuevo está puesto, sin depender de que Android recree la actividad, y se refresca
+  también el idioma de las fechas y los números.
 
 ## 1.3 — 18 de diciembre de 2026
 
