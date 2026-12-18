@@ -3,6 +3,7 @@
 # Salidas de build.sh
 build/
 build-test/
+SinceWhen-*.apk
 desde-cuando-*.apk
 *.idsig
 
