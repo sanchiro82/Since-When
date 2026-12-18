@@ -1068,7 +1068,7 @@ public class MainActivity extends Activity {
             i.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
             startActivity(i);
         } catch (Exception e) {
-            toast(getString(R.string.toast_settings_path, getString(R.string.app_titulo)));
+            toast(getString(R.string.toast_settings_path, getString(R.string.app_name)));
         }
     }
 
