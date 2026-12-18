@@ -12,7 +12,7 @@ ni soporte, ni analíticas.
 
 La lista y el menú:
 
-<img src="docs/capturas/lista-claro.png" width="240" alt="Lista"> <img src="docs/capturas/menu.png" width="240" alt="Menú">
+<img src="docs/capturas/list.png" width="240" alt="Lista"> <img src="docs/capturas/menu.png" width="240" alt="Menú">
 
 ## Qué hace
 
