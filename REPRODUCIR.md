@@ -23,14 +23,14 @@ Estructura que espera `build.sh`:
 
     ANDROID_SDK=/ruta/al/sdk JAVA_HOME=/ruta/al/jdk17 ./build.sh
 
-Genera `desde-cuando-1.0.1.apk`, firmado con el keystore que se indique en `KEYSTORE` (y su contraseña
+Genera `SinceWhen-1.3.apk`, firmado con el keystore que se indique en `KEYSTORE` (y su contraseña
 en `KEYSTORE_PASS_FILE`). Si no se indica ninguno, crea un keystore de ejemplo en `keystore/` para
 que la compilación funcione en un clon recién descargado.
 
 ## Comprobaciones del APK
 
-    $ANDROID_SDK/android-15/aapt2 dump badging desde-cuando-1.0.1.apk
-    $ANDROID_SDK/android-15/apksigner verify --print-certs desde-cuando-1.0.1.apk
+    $ANDROID_SDK/android-15/aapt2 dump badging SinceWhen-1.3.apk
+    $ANDROID_SDK/android-15/apksigner verify --print-certs SinceWhen-1.3.apk
 
 ## Firma
 
