@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.4 — 18 de diciembre de 2026
+
+- El fichero XML exportado se llama ya `since-when-AAAA-MM-DD.xml`, como la app en inglés. El
+  contenido y el formato no cambian, y lo exportado antes se importa igual: la importación no mira
+  el nombre del fichero.
+
 ## 1.3 — 18 de diciembre de 2026
 
 - **Inglés y español.** El inglés pasa a ser el idioma base: un móvil en cualquier idioma que no sea

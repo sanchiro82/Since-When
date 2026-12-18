@@ -8,6 +8,8 @@ import com.sanchiz.seguimientos.legacy.TrackerXmlLegacy;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
@@ -392,6 +394,26 @@ public class AvisoTests {
         Tracker yaMarcado = new Tracker("a", "Cabezal", T0, 90, T0 + 95 * DIA);
         checkTrue("no retrocede una marca mas nueva", !Avisos.recuperarMarca(yaMarcado, discoMarca));
         check("conserva la suya", Long.valueOf(T0 + 95 * DIA), Long.valueOf(yaMarcado.avisoHechoMs));
+
+        System.out.println();
+        System.out.println("== El nombre del fichero no importa al importar ==");
+        File dirNombre = dir("nombres");
+        List<Tracker> parNombre = new ArrayList<Tracker>();
+        parNombre.add(new Tracker("a", "Cepillo", T0, 90, 0L));
+        parNombre.add(new Tracker("b", "Filtro", T0 + 5000L));
+        String contenido = TrackerXml.toXml(parNombre, T0);
+        File viejo = new File(dirNombre, "desde cuando-2026-12-18.xml");
+        FileOutputStream sale1 = new FileOutputStream(viejo);
+        sale1.write(contenido.getBytes("UTF-8"));
+        sale1.close();
+        check("un XML exportado con el nombre de antes se importa igual", Integer.valueOf(2),
+                Integer.valueOf(TrackerXml.fromXml(new FileInputStream(viejo)).size()));
+        File nuevo = new File(dirNombre, "since-when-2026-12-18.xml");
+        FileOutputStream sale2 = new FileOutputStream(nuevo);
+        sale2.write(contenido.getBytes("UTF-8"));
+        sale2.close();
+        check("y con el nombre nuevo, tambien", Integer.valueOf(2),
+                Integer.valueOf(TrackerXml.fromXml(new FileInputStream(nuevo)).size()));
 
         System.out.println();
         System.out.println("RESULTADO: " + pass + " OK, " + fail + " fallos");

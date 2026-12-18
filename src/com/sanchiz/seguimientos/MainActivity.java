@@ -872,7 +872,7 @@ public class MainActivity extends Activity {
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("text/xml");
         SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
-        i.putExtra(Intent.EXTRA_TITLE, "desde cuando-" + f.format(new Date()) + ".xml");
+        i.putExtra(Intent.EXTRA_TITLE, "since-when-" + f.format(new Date()) + ".xml");
         try {
             startActivityForResult(i, REQ_EXPORT);
         } catch (Exception e) {
