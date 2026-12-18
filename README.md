@@ -10,13 +10,9 @@ a product: it has no roadmap, no support and no analytics.
 
 ## Screenshots
 
-The list, in light and dark theme:
+The list and the menu:
 
-<img src="docs/capturas/lista-claro.png" width="240" alt="List in light theme"> <img src="docs/capturas/lista-oscuro.png" width="240" alt="List in dark theme">
-
-The menu and the new tracker dialog:
-
-<img src="docs/capturas/menu.png" width="240" alt="Menu"> <img src="docs/capturas/nuevo-seguimiento.png" width="240" alt="New tracker">
+<img src="docs/capturas/lista-claro.png" width="240" alt="List"> <img src="docs/capturas/menu.png" width="240" alt="Menu">
 
 ## What it does
 
